@@ -10,6 +10,13 @@ This program trains a model to be able to play a simple game. It does this first
 The code to this program can be found [here.](https://github.com/Gregory-Chan/Python-Challenges/blob/master/AI%20Course/Reinforced%20Learning)
 
 ## Movie Recommendation System
-This program creates a movie recommendation system to accurately recommend movies to users. I use The Movielens dataset is a dataset from the dslabs library which contains a list of movie ratings. This dataset is apart of a much larger dataset containing millions of movie ratings but this dataset contains approximately 10 Million movie ratings. The data was then split into two portions, the first portion contains 9 Million ratings which was used for training purposes and the second portion contained 1 Million ratings which was used for validating. The Data goes through stages of data cleaning and exploration before I make 2 models to predict the ratings of a movie.
+This program creates a movie recommendation system to accurately recommend movies to users. I use The Movielens dataset which is a dataset from the dslabs library which contains a list of movie ratings. This dataset is apart of a much larger dataset containing millions of movie ratings but this dataset contains approximately 10 Million movie ratings. The data was then split into two portions, the first portion contains 9 Million ratings which was used for training purposes and the second portion contained 1 Million ratings which was used for validating. The Data goes through stages of data cleaning and exploration before I make 2 models to predict the ratings of a movie.
 
 The code to this program can be found [here.](https://github.com/Gregory-Chan/Python-Challenges/blob/master/Data%20Science%20Course/Movielens%20Movie%20Recommender)
+
+## Boston House Pricing Predictor
+This program trains 2 linear models to predict the price of a house in Boston. It uses the Boston Housing dataset which contains information about housing and the environment in a town or suburb in Boston. I split the data into two portions with 70% of the data being used for training and 30% of the data used for testing. 
+
+The code to this program can be found [here.](https://github.com/Gregory-Chan/Python-Challenges/blob/master/Data%20Science%20Course/Boston%20House%20Pricing)
+
+I also have many other coding projects which can be found [here.](https://github.com/Gregory-Chan/Python-Challenges)
