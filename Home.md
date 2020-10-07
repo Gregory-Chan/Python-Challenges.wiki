@@ -1,101 +1,64 @@
 # Python Challenges wiki
-##  Top Trumps Code
-`import random
+##  Convolutional Neural Network
+`import tensorflow as tf
+from tensorflow.keras.datasets import mnist
+import matplotlib.pyplot as plt
+import sklearn.datasets as skd
+import numpy as np
 
-print("_____________________________")
-print("WELCOME TO PLANET TO TRUMPS")
-print("_____________________________")
-planets = []
-number_of_cards1= 5
-number_of_cards2 = 5
-planets.append(["Mercury",57.9,4879,88,0])
-planets.append(["Venus",108.2,12104,224.7,0])
-planets.append(["Earth",149.6,12756,365.2,1])
-planets.append(["Mars",227.9,6792,687,2])
-planets.append(["Jupiter",778.6,142984,4331,67])
-planets.append(["Saturn",1433.5,120536,10747,62])
-planets.append(["Uranus",2872.5,51118,30589,27])
-planets.append(["Neptune",4495.1,49528,59800,14])
-planets.append(["Pluto",5906.4,2370,90560,5])
+tf.reset_default_graph()
 
-while True:
-    print("Your Card:")
-    card1 = random.randint(0,len(planets)-1)
-    print("Planet: " + planets[card1][0])
-    print("Distance from the Sun: " + str(planets[card1][1])+ " million km.")
-    print("Diameter: " + str(planets[card1][2])+ " km.")
-    print("Orbital Period: " + str(planets[card1][3])+ " days.")
-    print("Number of Moons: " + str(planets[card1][4]))
-    card2 = random.randint(0,len(planets)-1)
-    choice = int(input("Which criteria do you want to choose?(1-Distance from the Sun, 2-Size, 3-Orbital Period,4-Number of Moons)"))
-    if choice == 1:
-        x = planets[card1][1]
-        y = planets[card2][1]
-        z = x-y
-        if z < 0:
-            number_of_cards1 = number_of_cards1 - 1
-            print("YOU HAVE LOST THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z == 0:
-            print("YOU HAVE TIED THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z > 0:
-            number_of_cards1 = number_of_cards1 + 1
-            print("YOU HAVE WON THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-    if choice == 2:
-        x = planets[card1][2]
-        y = planets[card2][2]
-        z = x-y
-        if z < 0:
-            number_of_cards1 = number_of_cards1 - 1
-            print("YOU HAVE LOST THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z == 0:
-            print("YOU HAVE TIED THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z > 0:
-            number_of_cards1 = number_of_cards1 + 1
-            print("YOU HAVE WON THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
+(x_train, y_train), (x_test, y_test) = mnist.load_data() 
+color_channels = 1
+image_height = 28
+image_width = 28
+num_classes = 10
 
-    if choice == 3:
-        x = planets[card1][3]
-        y = planets[card2][3]
-        z = x-y
-        if z < 0:
-            number_of_cards1 = number_of_cards1 - 1
-            print("YOU HAVE LOST THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z == 0:
-            print("YOU HAVE TIED THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z > 0:
-            number_of_cards1 = number_of_cards1 + 1
-            print("YOU HAVE WON THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
+class CNN:
+    def __init__(self, image_height, image_width, channels, num_channels):
+        self.input_layer = tf.placeholder(dtype = tf.float32, shape = [None, image_height, image_width, channels])
+        conv_layer_1 = tf.layers.conv2d(self.input_layer, filters = 32, kernel_size = [2, 2], activation = tf.nn.relu)
+        pooling_layer_1 = tf.layers.max_pooling2d(conv_layer_1, pool_size=[2, 2], strides=2)
+        conv_layer_2 = tf.layers.conv2d(pooling_layer_1, filters = 32, kernel_size = [2, 2], activation = tf.nn.relu)
+        pooling_layer_2 = tf.layers.max_pooling2d(conv_layer_2, pool_size=[2, 2], strides=2)
+        conv_layer_3 = tf.layers.conv2d(pooling_layer_2, filters = 32, kernel_size = [2, 2], activation = tf.nn.relu)
+        pooling_layer_3 = tf.layers.max_pooling2d(conv_layer_3, pool_size=[2, 2], strides=2)
+        flattened_pooling = tf.layers.flatten(pooling_layer_3)
+        dense_layer = tf.layers.dense(flattened_pooling, 1024, activation = tf.nn.relu)
+        dropout = tf.layers.dropout(dense_layer, rate = 0.2, training = True)
+        outputs = tf.layers.dense(dropout, num_classes)
+        
+        self.choice = tf.argmax(outputs, axis=1)
+        self.probability = tf.nn.softmax(outputs) 
+        self.labels = tf.placeholder(dtype=tf.float32, name="labels")
+        self.accuracy, self.accuracy_op = tf.metrics.accuracy(self.labels, self.choice) 
+        one_hot_labels = tf.one_hot(indices=tf.cast(self.labels, dtype=tf.int32), depth=num_classes)     
+        self.loss = tf.losses.softmax_cross_entropy(onehot_labels=one_hot_labels, logits=outputs) 
+        optimizer = tf.train.GradientDescentOptimizer(learning_rate=1e-3)
+        self.train_operation = optimizer.minimize(loss=self.loss, global_step=tf.train.get_global_step())       
 
-    if choice == 4:
-        x = planets[card1][4]
-        y = planets[card2][4]
-        z = x-y
-        if z < 0:
-            number_of_cards1 = number_of_cards1 - 1
-            print("YOU HAVE LOST THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z == 0:
-            print("YOU HAVE TIED THE ROUND YOU HAVE", number_of_cards1, "CARDS REMAINING")
-        elif z > 0:
-            number_of_cards1 = number_of_cards1 + 1
-            print("YOU HAVE WON THE ROUND YOU HAVE", number_of_cards1, "REMAINING")
-    if number_of_cards1 == 10:
-        print("YOU HAVE WON")
-        break
-    if number_of_cards2 == 0:
-        print("YOU HAVE LOST")
-        break`
+steps = 50000
+batch_size = 256
 
-## Password Generator 
-`import random
-ending_Character = random.randrange(1,1000)
-password = input("Would you like a random password generated?")
-if password == ("Yes" or "yes"):
-    centred_around = input("What would like you password to be centred around? Type a word which will be formed into your password")
-    l = list(centred_around)
-    random.shuffle(l)
-    comp=""
-    for i in l:
-        comp+=i
-    result = comp + str(ending_Character)
-    print("Your password is:")
-    print(result)`
+test_img = x_test[1000]
+plt.imshow(test_img)
+plt.show()
+test_img = test_img.reshape(-1, 28, 28, 1) 
+
+num_classes = 10
+x_train = x_train.reshape(-1,image_height, image_width,1)
+cnn = CNN(image_height, image_width, color_channels, num_classes)
+test_img = test_img.reshape(-1,28,28,1)
+
+with tf.Session() as sess:
+    sess.run(tf.global_variables_initializer())
+    sess.run(tf.local_variables_initializer())
+    step = 0
+    while step < steps:
+        print(sess.run((cnn.train_operation, cnn.accuracy_op), feed_dict = {cnn.input_layer:x_train[step:step+batch_size], cnn.labels:y_train[step:step+batch_size]}))
+        step += batch_size
+        
+    print(sess.run(cnn.choice, feed_dict = {cnn.input_layer:test_img}))
+`
+
+This is the 
