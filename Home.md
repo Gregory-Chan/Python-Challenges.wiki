@@ -19,4 +19,5 @@ This program trains 2 linear models to predict the price of a house in Boston. I
 
 The code to this program can be found [here.](https://github.com/Gregory-Chan/Python-Challenges/blob/master/Data%20Science%20Course/Boston%20House%20Pricing)
 
+## Other Coding Projects
 I also have many other coding projects which can be found [here.](https://github.com/Gregory-Chan/Python-Challenges)
